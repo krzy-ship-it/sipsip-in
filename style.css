@@ -1,0 +1,253 @@
+/* ==========================================================
+   SIPSIP-IN  |  style.css  |  IT 111 Final Project
+   One external stylesheet shared by all 7 pages.
+   Sections:
+     1. Variables (colors, fonts)   5. Home page hero
+     2. Reset and base styles       6. Menu cards
+     3. Header and navigation       7. Gallery grid
+     4. Main content and sections   8. Footer
+                                    9. Responsive (media queries)
+   ========================================================== */
+
+/* ---------- 1. VARIABLES ----------
+   Change a color here and the whole site updates. */
+:root {
+  --cream:    #fff6e0;   /* page background */
+  --white:    #ffffff;   /* cards */
+  --brown:    #5a3825;   /* main dark color: headings, header, footer */
+  --caramel:  #c4803a;   /* accent: buttons, lines, hover */
+  --milk:     #f3dfc1;   /* soft section background */
+  --matcha:   #5f7f3e;   /* small green accent */
+  --text:     #3b2a20;   /* body text (high contrast on cream) */
+
+  --font-head: "Fredoka", "Trebuchet MS", sans-serif;
+  --font-body: "Nunito", Arial, sans-serif;
+
+  --radius: 14px;
+  --shadow: 0 4px 12px rgba(90, 56, 37, 0.15);
+}
+
+/* ---------- 2. RESET AND BASE ---------- */
+* {
+  box-sizing: border-box;   /* padding no longer makes boxes wider */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--cream);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  color: var(--brown);
+  line-height: 1.25;
+}
+
+h2 { font-size: 1.8rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.3rem; margin: 1.25rem 0 0.4rem; }
+p  { margin-bottom: 0.75rem; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ---------- 3. HEADER AND NAVIGATION ---------- */
+header {
+  background-color: var(--brown);
+  color: var(--cream);
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+}
+
+header h1 {
+  color: var(--cream);
+  font-size: 2.6rem;
+  letter-spacing: 3px;
+}
+
+header h2 {
+  color: var(--milk);
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin: 0.5rem 0 0;
+}
+
+.tagline {
+  color: var(--milk);
+  font-style: italic;
+}
+
+/* Flexbox puts the links in a row and centers them */
+nav {
+  background-color: var(--caramel);
+  display: flex;
+  flex-wrap: wrap;          /* links drop to the next line if too wide */
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  position: sticky;         /* nav stays visible while scrolling */
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: #2b1a10;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+}
+
+nav a:hover,
+nav a:focus,
+nav a.active {            /* .active marks the page you are on */
+  background-color: var(--brown);
+  color: var(--cream);
+}
+
+/* ---------- 4. MAIN CONTENT ---------- */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+section {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+section h2 {
+  border-bottom: 3px solid var(--caramel);
+  padding-bottom: 0.4rem;
+  display: inline-block;
+}
+
+hr {
+  border: none;
+  border-top: 2px dashed var(--caramel);
+  margin: 1.5rem 0;
+}
+
+a { color: var(--matcha); }
+
+/* ---------- 5. HOME PAGE HERO ---------- */
+.hero {
+  background-color: var(--milk);
+  text-align: center;
+}
+
+.hero img {
+  margin: 1rem auto;
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Reusable button: <a class="btn" href="menu.html">See the menu</a> */
+.btn {
+  display: inline-block;
+  background-color: var(--brown);
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  margin-top: 0.5rem;
+}
+.btn:hover { background-color: var(--caramel); color: #2b1a10; }
+
+/* ---------- 6. MENU CARDS ---------- */
+/* CSS Grid: as many 220px+ columns as fit, shared equally */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background-color: var(--cream);
+  border: 2px solid var(--milk);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.card:hover { transform: translateY(-4px); border-color: var(--caramel); }
+.card h3 { margin-top: 0; }
+
+.price {
+  color: var(--matcha);
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 0;
+}
+
+/* ---------- 7. GALLERY GRID ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* 2 columns on desktop */
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.gallery-grid figure {
+  background-color: var(--cream);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;       /* keeps every photo square */
+  object-fit: cover;
+  background-color: var(--milk);
+}
+
+.gallery-grid figcaption {
+  text-align: center;
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  color: var(--brown);
+  padding: 0.75rem;
+}
+
+/* ---------- 8. FOOTER ---------- */
+footer {
+  background-color: var(--brown);
+  color: var(--cream);
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+footer h3, footer h4 { color: var(--cream); margin: 0.5rem 0; }
+footer p { margin-bottom: 0.2rem; }
+.members { margin: 0.5rem 0 1rem; }
+.copyright { margin-top: 1rem; font-size: 0.9rem; color: var(--milk); }
+
+/* ---------- 9. RESPONSIVE (phones and small tablets) ---------- */
+@media (max-width: 768px) {
+  header h1 { font-size: 2rem; }
+  h2        { font-size: 1.5rem; }
+
+  nav {
+    flex-direction: column;   /* stack links vertically */
+    align-items: stretch;
+    text-align: center;
+    position: static;         /* sticky menu would cover too much of a phone */
+  }
+
+  main    { padding: 1rem 0.75rem; }
+  section { padding: 1.25rem; }
+  .gallery-grid { grid-template-columns: 1fr; }   /* 1 column on phones */
+}
